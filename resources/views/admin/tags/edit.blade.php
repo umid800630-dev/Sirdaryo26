@@ -1,0 +1,55 @@
+<x-app-layout>
+    <x-slot name="header">
+        <div class="flex items-center justify-between">
+            <div>
+                <h2 class="font-bold text-2xl text-gray-800 dark:text-gray-200 leading-tight">
+                    {{ __('Tegni tahrirlash') }}: #{{ $tag->name_uz }}
+                </h2>
+            </div>
+            <a href="{{ route('admin.tags.index') }}" class="text-sm text-gray-600 dark:text-gray-400 hover:underline">
+                ← Teglar ro‘yxatiga qaytish
+            </a>
+        </div>
+    </x-slot>
+
+    <div class="py-8">
+        <div class="max-w-xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-sm border border-gray-100 dark:border-gray-700">
+                <form action="{{ route('admin.tags.update', $tag) }}" method="POST" class="space-y-6">
+                    @csrf
+                    @method('PUT')
+
+                    <!-- Nomi UZ -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Nomi (O‘zbekcha) <span class="text-red-500">*</span></label>
+                        <input type="text" name="name_uz" value="{{ old('name_uz', $tag->name_uz) }}" required class="mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 text-sm focus:ring-blue-500 focus:border-blue-500">
+                        @error('name_uz') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+
+                    <!-- Nomi RU -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Nomi (Ruscha, ixtiyoriy)</label>
+                        <input type="text" name="name_ru" value="{{ old('name_ru', $tag->name_ru) }}" class="mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 text-sm focus:ring-blue-500 focus:border-blue-500">
+                        @error('name_ru') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+
+                    <!-- Slug -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Slug</label>
+                        <input type="text" name="slug" value="{{ old('slug', $tag->slug) }}" class="mt-1 block w-full rounded-lg border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 text-sm font-mono focus:ring-blue-500 focus:border-blue-500">
+                        @error('slug') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                    </div>
+
+                    <div class="flex justify-end gap-3 pt-4">
+                        <a href="{{ route('admin.tags.index') }}" class="px-5 py-2.5 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 text-sm font-semibold rounded-lg hover:bg-gray-300 transition">
+                            Bekor qilish
+                        </a>
+                        <button type="submit" class="px-6 py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700 transition shadow">
+                            Yangilash
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</x-app-layout>
